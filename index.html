@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HPDE Novice Portal</title>
+  <meta name="description" content="Interactive mockup portal for new HPDE drivers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark">HP</div>
+      <div>
+        <h1>HPDE Novice Portal</h1>
+        <p>Confidence-first track day prep.</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="ghost-btn" aria-label="Toggle color mode">Switch Mode</button>
+  </header>
+
+  <main class="grid-shell">
+    <section class="card hero reveal">
+      <div>
+        <p class="eyebrow">Next Event</p>
+        <h2>Thunderhill East, Group 1</h2>
+        <p class="muted">Saturday, March 14 • Lead-follow intro + 4 sessions.</p>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <p class="stat-label">Readiness</p>
+          <p id="readinessScore" class="stat-value">68%</p>
+        </div>
+        <div>
+          <p class="stat-label">Days Left</p>
+          <p id="daysLeft" class="stat-value">23</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal" style="--delay: 0.08s;">
+      <h3>Confidence Builder</h3>
+      <p class="muted">Adjust how ready you feel in each category.</p>
+      <div class="sliders">
+        <label>Braking
+          <input type="range" min="1" max="10" value="7" data-skill />
+        </label>
+        <label>Line Discipline
+          <input type="range" min="1" max="10" value="6" data-skill />
+        </label>
+        <label>Flags & Rules
+          <input type="range" min="1" max="10" value="8" data-skill />
+        </label>
+      </div>
+    </section>
+
+    <section class="card reveal" style="--delay: 0.16s;">
+      <h3>Pre-Track Checklist</h3>
+      <p class="muted">Your checklist saves automatically in browser.</p>
+      <ul id="checklist" class="checklist">
+        <li><label><input type="checkbox" data-item="tires" /> Tire pressures logged (cold/hot target)</label></li>
+        <li><label><input type="checkbox" data-item="torque" /> Lug torque checked</label></li>
+        <li><label><input type="checkbox" data-item="fluids" /> Fluids + brake pad depth reviewed</label></li>
+        <li><label><input type="checkbox" data-item="helmet" /> Helmet + sleeves packed</label></li>
+        <li><label><input type="checkbox" data-item="instructor" /> Intro questions for instructor prepared</label></li>
+      </ul>
+      <p id="checklistStatus" class="status-text"></p>
+    </section>
+
+    <section class="card reveal" style="--delay: 0.24s;">
+      <h3>Session Focus Planner</h3>
+      <p class="muted">Pick one focus per session. Keep it simple.</p>
+      <div class="sessions" id="sessionPlanner">
+        <div class="session">
+          <span>Session 1</span>
+          <select>
+            <option>Warm-up + smooth inputs</option>
+            <option>Track out consistency</option>
+            <option>Early apex avoidance</option>
+          </select>
+        </div>
+        <div class="session">
+          <span>Session 2</span>
+          <select>
+            <option>Brake release timing</option>
+            <option>Vision through corner exit</option>
+            <option>Mirror discipline</option>
+          </select>
+        </div>
+        <div class="session">
+          <span>Session 3</span>
+          <select>
+            <option>Consistent turn-in points</option>
+            <option>Throttle patience</option>
+            <option>Flag station awareness</option>
+          </select>
+        </div>
+        <div class="session">
+          <span>Session 4</span>
+          <select>
+            <option>Debrief + one improvement target</option>
+            <option>Breathing + pace control</option>
+            <option>Clean traffic management</option>
+          </select>
+        </div>
+      </div>
+      <button id="exportPlan" class="solid-btn">Copy Plan Summary</button>
+      <p id="copyStatus" class="status-text"></p>
+    </section>
+
+    <section class="card map-card reveal" style="--delay: 0.32s;">
+      <h3>Corner Notes</h3>
+      <p class="muted">Click sectors to load beginner coaching notes.</p>
+      <div class="track-map" role="tablist" aria-label="Track sectors">
+        <button class="sector active" data-sector="s1" role="tab">Sector 1</button>
+        <button class="sector" data-sector="s2" role="tab">Sector 2</button>
+        <button class="sector" data-sector="s3" role="tab">Sector 3</button>
+      </div>
+      <div id="sectorNotes" class="notes-panel"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mockup for GitHub Pages. No backend required.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
